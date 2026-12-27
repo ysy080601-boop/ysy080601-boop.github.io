@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>特工与枪械资料库｜无畏契约档案</title>
+  <meta name="description" content="30 名特工的定位与上线年份、21 把枪械的价格与伤害数据，支持按定位、类别筛选与表头排序。">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+  (function () {
+    var grid = document.getElementById('agentGrid');
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.agent'));
+    var roleBtns = Array.prototype.slice.call(document.querySelectorAll('.filters button[data-role]'));
+    roleBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var want = btn.getAttribute('data-role');
+        roleBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        cards.forEach(function (c) {
+          c.style.display = (want === 'all' || c.getAttribute('data-role') === want) ? '' : 'none';
+        });
+      });
+    });
+
+    var table = document.getElementById('weaponTable');
+    var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+    var typeBtns = Array.prototype.slice.call(document.querySelectorAll('.filters button[data-type]'));
+    typeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var want = btn.getAttribute('data-type');
+        typeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        rows.forEach(function (r) {
+          var cell = r.children[1].textContent.trim();
+          r.style.display = (want === 'all' || cell === want) ? '' : 'none';
+        });
+      });
+    });
+
+    var heads = Array.prototype.slice.call(table.querySelectorAll('thead button'));
+    heads.forEach(function (th) {
+      var asc = true;
+      th.addEventListener('click', function () {
+        var col = parseInt(th.getAttribute('data-col'), 10);
+        var num = th.getAttribute('data-num') === '1';
+        var body = table.tBodies[0];
+        var sorted = rows.slice().sort(function (a, b) {
+          var x = a.children[col].textContent.trim();
+          var y = b.children[col].textContent.trim();
+          if (num) {
+            var nx = parseFloat(x.replace(/,/g, '')) || 0;
+            var ny = parseFloat(y.replace(/,/g, '')) || 0;
+            return asc ? nx - ny : ny - nx;
+          }
+          return asc ? x.localeCompare(y, 'zh') : y.localeCompare(x, 'zh');
+        });
+        sorted.forEach(function (r) { body.appendChild(r); });
+        asc = !asc;
+      });
+    });
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">VP</span>
+        <span class="brand-text">
+          <strong>无畏契约 · 特工与枪械档案</strong>
+          <span>VALORANT FIELD NOTES</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+<li><a href="index.html">首页</a></li>
+<li><a href="about.html">关于本站</a></li>
+<li><a href="projects.html" aria-current="page">资料库</a></li>
+<li><a href="contact.html">联系方式</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="section" id="agents">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Agents · 30</span>
+          <h2>特工档案</h2>
+          <p>按定位分组，点按钮可以只看一类。左侧色条也对应定位：红为决斗者、金为先锋、蓝为控场者、青为哨卫。</p>
+        </div>
+
+        <ul class="filters" aria-label="按定位筛选特工">
+          <li><button type="button" data-role="all" aria-pressed="true">全部 30</button></li><li><button type="button" data-role="决斗者" aria-pressed="false">决斗者 9</button></li><li><button type="button" data-role="先锋" aria-pressed="false">先锋 7</button></li><li><button type="button" data-role="控场者" aria-pressed="false">控场者 7</button></li><li><button type="button" data-role="哨卫" aria-pressed="false">哨卫 7</button></li>
+        </ul>
+
+        <div class="agent-grid" id="agentGrid">
+          <article class="agent" data-role="控场者">
+            <h3>炼狱<small>Brimstone</small></h3>
+            <p class="role">控场者 · <span class="year">2020 年上线</span></p>
+            <p>空投烟幕加燃烧弹，指令式推进的入门烟位。</p>
+          </article>
+          <article class="agent" data-role="控场者">
+            <h3>蝰蛇<small>Viper</small></h3>
+            <p class="role">控场者 · <span class="year">2020 年上线</span></p>
+            <p>毒幕与毒云持续削弱敌人，燃料管理是门槛。</p>
+          </article>
+          <article class="agent" data-role="控场者">
+            <h3>幽影<small>Omen</small></h3>
+            <p class="role">控场者 · <span class="year">2020 年上线</span></p>
+            <p>暗影烟幕配短距传送，能在意想不到的位置出现。</p>
+          </article>
+          <article class="agent" data-role="控场者">
+            <h3>星礈<small>Astra</small></h3>
+            <p class="role">控场者 · <span class="year">2021 年上线</span></p>
+            <p>星体形态全图布烟，控场上限高、需要预判。</p>
+          </article>
+          <article class="agent" data-role="控场者">
+            <h3>海神<small>Harbor</small></h3>
+            <p class="role">控场者 · <span class="year">2022 年上线</span></p>
+            <p>水流墙可转向，适合封锁长距离视线。</p>
+          </article>
+          <article class="agent" data-role="控场者">
+            <h3>暮蝶<small>Clove</small></h3>
+            <p class="role">控场者 · <span class="year">2024 年上线</span></p>
+            <p>阵亡后仍能封烟，大招可以自我复活。</p>
+          </article>
+          <article class="agent" data-role="控场者">
+            <h3>迷核<small>Miks</small></h3>
+            <p class="role">控场者 · <span class="year">2026 年上线</span></p>
+            <p>2026 年 3 月上线，控场位的新选择。</p>
+          </article>
+          <article class="agent" data-role="决斗者">
+            <h3>捷风<small>Jett</small></h3>
+            <p class="role">决斗者 · <span class="year">2020 年上线</span></p>
+            <p>位移加烟幕，最经典的先手突破手。</p>
+          </article>
+          <article class="agent" data-role="决斗者">
+            <h3>不死鸟<small>Phoenix</small></h3>
+            <p class="role">决斗者 · <span class="year">2020 年上线</span></p>
+            <p>火焰自愈配闪光，可以自己开路自己回血。</p>
+          </article>
+          <article class="agent" data-role="决斗者">
+            <h3>雷兹<small>Raze</small></h3>
+            <p class="role">决斗者 · <span class="year">2020 年上线</span></p>
+            <p>爆炸物清角落，近身爆发极高。</p>
+          </article>
+          <article class="agent" data-role="决斗者">
+            <h3>芮娜<small>Reyna</small></h3>
+            <p class="role">决斗者 · <span class="year">2020 年上线</span></p>
+            <p>击杀后吸血或隐身，单挑能力突出。</p>
+          </article>
+          <article class="agent" data-role="决斗者">
+            <h3>夜露<small>Yoru</small></h3>
+            <p class="role">决斗者 · <span class="year">2021 年上线</span></p>
+            <p>分身与传送制造混乱，操作上限高。</p>
+          </article>
+          <article class="agent" data-role="决斗者">
+            <h3>霓虹<small>Neon</small></h3>
+            <p class="role">决斗者 · <span class="year">2022 年上线</span></p>
+            <p>高速冲刺与滑铲，靠机动性拉扯阵型。</p>
+          </article>
+          <article class="agent" data-role="决斗者">
+            <h3>壹决<small>Iso</small></h3>
+            <p class="role">决斗者 · <span class="year">2023 年上线</span></p>
+            <p>护盾抵挡远程火力，大招拉人单挑。</p>
+          </article>
+          <article class="agent" data-role="决斗者">
+            <h3>幻棱<small>Waylay</small></h3>
+            <p class="role">决斗者 · <span class="year">2025 年上线</span></p>
+            <p>2025 年 3 月上线，冲刺切入型决斗者。</p>
+          </article>
+          <article class="agent" data-role="决斗者">
+            <h3>遐思<small>Hush</small></h3>
+            <p class="role">决斗者 · <span class="year">2026 年上线</span></p>
+            <p>2026 年 10 月上线，目前最新的决斗者。</p>
+          </article>
+          <article class="agent" data-role="先锋">
+            <h3>猎枭<small>Sova</small></h3>
+            <p class="role">先锋 · <span class="year">2020 年上线</span></p>
+            <p>侦察箭与无人机，信息收集的核心。</p>
+          </article>
+          <article class="agent" data-role="先锋">
+            <h3>铁臂<small>Breach</small></h3>
+            <p class="role">先锋 · <span class="year">2020 年上线</span></p>
+            <p>穿墙震波加闪光，强行打开包点。</p>
+          </article>
+          <article class="agent" data-role="先锋">
+            <h3>斯凯<small>Skye</small></h3>
+            <p class="role">先锋 · <span class="year">2020 年上线</span></p>
+            <p>闪光与治疗兼备，还能派鹰探路。</p>
+          </article>
+          <article class="agent" data-role="先锋">
+            <h3>K/O<small>KAY/O</small></h3>
+            <p class="role">先锋 · <span class="year">2021 年上线</span></p>
+            <p>压制技能让敌方道具失效，克制技能流。</p>
+          </article>
+          <article class="agent" data-role="先锋">
+            <h3>黑梦<small>Fade</small></h3>
+            <p class="role">先锋 · <span class="year">2022 年上线</span></p>
+            <p>恐惧追踪与致盲，典型信息型先锋。</p>
+          </article>
+          <article class="agent" data-role="先锋">
+            <h3>盖可<small>Gekko</small></h3>
+            <p class="role">先锋 · <span class="year">2023 年上线</span></p>
+            <p>召唤兽可回收，兼顾下包与干扰。</p>
+          </article>
+          <article class="agent" data-role="先锋">
+            <h3>钛狐<small>Tejo</small></h3>
+            <p class="role">先锋 · <span class="year">2025 年上线</span></p>
+            <p>潜袭爬虫配定点导弹，功能性先锋。</p>
+          </article>
+          <article class="agent" data-role="哨卫">
+            <h3>贤者<small>Sage</small></h3>
+            <p class="role">哨卫 · <span class="year">2020 年上线</span></p>
+            <p>治疗、冰墙与复活，攻守两端都能兜底。</p>
+          </article>
+          <article class="agent" data-role="哨卫">
+            <h3>零<small>Cypher</small></h3>
+            <p class="role">哨卫 · <span class="year">2020 年上线</span></p>
+            <p>摄像头与绊线，把侧翼变成禁区。</p>
+          </article>
+          <article class="agent" data-role="哨卫">
+            <h3>奇乐<small>Killjoy</small></h3>
+            <p class="role">哨卫 · <span class="year">2020 年上线</span></p>
+            <p>炮台与纳米蜂群，守点最稳的一档。</p>
+          </article>
+          <article class="agent" data-role="哨卫">
+            <h3>尚勃勒<small>Chamber</small></h3>
+            <p class="role">哨卫 · <span class="year">2021 年上线</span></p>
+            <p>专属手枪加传送，枪法型哨卫。</p>
+          </article>
+          <article class="agent" data-role="哨卫">
+            <h3>钢锁<small>Deadlock</small></h3>
+            <p class="role">哨卫 · <span class="year">2023 年上线</span></p>
+            <p>声感陷阱与重力网，专门打断推进。</p>
+          </article>
+          <article class="agent" data-role="哨卫">
+            <h3>维斯<small>Vyse</small></h3>
+            <p class="role">哨卫 · <span class="year">2024 年上线</span></p>
+            <p>荆棘与缴械，反制依赖主武器的进攻。</p>
+          </article>
+          <article class="agent" data-role="哨卫">
+            <h3>禁灭<small>Veto</small></h3>
+            <p class="role">哨卫 · <span class="year">2025 年上线</span></p>
+            <p>2025 年 10 月上线，哨卫位的新面孔。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="weapons">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Weapons · 21</span>
+          <h2>枪械数据</h2>
+          <p>伤害取最近距离档位；点击表头可以按该列排序，再点一次切换升降序。霰弹枪的数值为单颗弹丸。</p>
+        </div>
+
+        <ul class="filters" aria-label="按类别筛选枪械">
+          <li><button type="button" data-type="all" aria-pressed="true">全部 21</button></li><li><button type="button" data-type="手枪" aria-pressed="false">手枪 5</button></li><li><button type="button" data-type="冲锋枪" aria-pressed="false">冲锋枪 2</button></li><li><button type="button" data-type="霰弹枪" aria-pressed="false">霰弹枪 3</button></li><li><button type="button" data-type="步枪" aria-pressed="false">步枪 5</button></li><li><button type="button" data-type="狙击枪" aria-pressed="false">狙击枪 3</button></li><li><button type="button" data-type="机枪" aria-pressed="false">机枪 2</button></li><li><button type="button" data-type="近战" aria-pressed="false">近战 1</button></li>
+        </ul>
+
+        <div class="table-wrap">
+          <table id="weaponTable">
+            <caption>表 2　枪械价格与伤害（版本 13.09，核对于 2026 年 12 月 27 日）</caption>
+            <thead>
+              <tr>
+                <th scope="col"><button type="button" data-col="0" data-num="0">枪械</button></th>
+                <th scope="col"><button type="button" data-col="1" data-num="0">类别</button></th>
+                <th scope="col"><button type="button" data-col="2" data-num="1">价格</button></th>
+                <th scope="col"><button type="button" data-col="3" data-num="1">头部</button></th>
+                <th scope="col"><button type="button" data-col="4" data-num="1">身体</button></th>
+                <th scope="col"><button type="button" data-col="5" data-num="1">腿部</button></th>
+                <th scope="col"><button type="button" data-col="6" data-num="1">射速</button></th>
+                <th scope="col"><button type="button" data-col="7" data-num="1">弹匣</button></th>
+                <th scope="col"><button type="button" data-col="8" data-num="0">穿透</button></th>
+                <th scope="col"><button type="button" data-col="9" data-num="0">备注</button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Classic</td><td><span class="type">手枪</span></td><td>免费</td><td>78</td><td>26</td><td>22</td><td>6.75</td><td>12</td><td>低</td><td>免费</td></tr>
+              <tr><td>Shorty</td><td><span class="type">霰弹枪</span></td><td>300</td><td>22</td><td>11</td><td>9</td><td>3.3</td><td>2</td><td>低</td><td>单颗弹丸</td></tr>
+              <tr><td>Frenzy</td><td><span class="type">手枪</span></td><td>450</td><td>78</td><td>26</td><td>22</td><td>10</td><td>15</td><td>低</td><td>—</td></tr>
+              <tr><td>Ghost</td><td><span class="type">手枪</span></td><td>500</td><td>105</td><td>30</td><td>25</td><td>6.75</td><td>15</td><td>中</td><td>—</td></tr>
+              <tr><td>Bandit</td><td><span class="type">手枪</span></td><td>600</td><td>152</td><td>39</td><td>33</td><td>5.1</td><td>8</td><td>中</td><td>2026 新枪</td></tr>
+              <tr><td>Sheriff</td><td><span class="type">手枪</span></td><td>800</td><td>159</td><td>55</td><td>46</td><td>4</td><td>6</td><td>高</td><td>—</td></tr>
+              <tr><td>Stinger</td><td><span class="type">冲锋枪</span></td><td>1100</td><td>67</td><td>27</td><td>22</td><td>16</td><td>20</td><td>低</td><td>—</td></tr>
+              <tr><td>Spectre</td><td><span class="type">冲锋枪</span></td><td>1600</td><td>78</td><td>26</td><td>22</td><td>13.33</td><td>30</td><td>中</td><td>—</td></tr>
+              <tr><td>Bucky</td><td><span class="type">霰弹枪</span></td><td>850</td><td>40</td><td>26</td><td>18</td><td>1.1</td><td>5</td><td>低</td><td>单颗弹丸</td></tr>
+              <tr><td>Judge</td><td><span class="type">霰弹枪</span></td><td>1850</td><td>34</td><td>17</td><td>14.5</td><td>3.5</td><td>7</td><td>中</td><td>单颗弹丸</td></tr>
+              <tr><td>Bulldog</td><td><span class="type">步枪</span></td><td>2050</td><td>115</td><td>35</td><td>29</td><td>9.15</td><td>24</td><td>中</td><td>—</td></tr>
+              <tr><td>Guardian</td><td><span class="type">步枪</span></td><td>2250</td><td>195</td><td>65</td><td>48</td><td>5.25</td><td>12</td><td>高</td><td>—</td></tr>
+              <tr><td>Phantom</td><td><span class="type">步枪</span></td><td>2900</td><td>156</td><td>39</td><td>33</td><td>11</td><td>30</td><td>中</td><td>—</td></tr>
+              <tr><td>Vandal</td><td><span class="type">步枪</span></td><td>2900</td><td>160</td><td>40</td><td>34</td><td>9.75</td><td>25</td><td>中</td><td>—</td></tr>
+              <tr><td>Warden</td><td><span class="type">步枪</span></td><td>2900</td><td>200</td><td>50</td><td>—</td><td>7</td><td>18</td><td>中</td><td>2026 新枪</td></tr>
+              <tr><td>Marshal</td><td><span class="type">狙击枪</span></td><td>950</td><td>202</td><td>101</td><td>85</td><td>1.5</td><td>5</td><td>中</td><td>—</td></tr>
+              <tr><td>Outlaw</td><td><span class="type">狙击枪</span></td><td>2400</td><td>238</td><td>140</td><td>119</td><td>2.75</td><td>2</td><td>高</td><td>—</td></tr>
+              <tr><td>Operator</td><td><span class="type">狙击枪</span></td><td>4700</td><td>255</td><td>150</td><td>120</td><td>0.6</td><td>5</td><td>高</td><td>—</td></tr>
+              <tr><td>Ares</td><td><span class="type">机枪</span></td><td>1600</td><td>75</td><td>30</td><td>25</td><td>13</td><td>50</td><td>高</td><td>—</td></tr>
+              <tr><td>Odin</td><td><span class="type">机枪</span></td><td>3200</td><td>95</td><td>38</td><td>32</td><td>12</td><td>100</td><td>高</td><td>—</td></tr>
+              <tr><td>Melee</td><td><span class="type">近战</span></td><td>免费</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>近战武器</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Charts</span>
+          <h2>两张图看数据</h2>
+          <p>把上面的两个列表交给 Python 重新画了一次，图和表的数据都来自同一份列表。</p>
+        </div>
+        <div class="figure-stack">
+          <figure>
+            <img src="assets/chart-agents-role.png" alt="柱状图：30 名特工按四种定位的人数分布，决斗者 9 名，先锋、控场者、哨卫各 7 名" width="1560" height="920">
+            <figcaption>图 1　30 名特工的定位分布：决斗者 9 名，先锋、控场者、哨卫各 7 名。决斗者多出的两名来自 2025 年后的两次更新。</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/chart-weapons.png" alt="散点图：21 把枪械的价格与身体伤害关系，手枪、冲锋枪、霰弹枪、步枪、狙击枪、机枪各用一种颜色标出" width="1560" height="920">
+            <figcaption>图 2　枪械价格与身体伤害：横轴为价格，纵轴为近距离单发身体伤害，霰弹枪按单颗弹丸计。</figcaption>
+          </figure>
+        </div>
+        <div class="note">
+          <strong>从图里能看出的两件事：</strong>一是价格高不等于单发伤害高，
+          Guardian 只要 2250 信用点，身体伤害 65，比 2900 的 Phantom（39）还高，
+          代价是射速只有 5.25 发/秒；二是 Operator 单发 150，接近 Phantom 的四倍，
+          但射速 0.6 发/秒、弹匣 5 发，属于高风险高回报，不适合当常规主武器。
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>无畏契约 · 特工与枪械档案</strong>
+        <p>虞松阳｜昆明理工大学 工商管理｜工商 261｜202610905150</p>
+      </div>
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="about.html">关于本站</a></li>
+        <li><a href="projects.html">资料库</a></li>
+        <li><a href="contact.html">联系方式</a></li>
+      </ul>
+      <p class="copyright">个人学习作品，与 Riot Games 无关；游戏名称与数据版权归 Riot Games 所有。数据版本 13.09，核对日期 2026 年 12 月 27 日。</p>
+    </div>
+  </footer>
+</body>
+</html>

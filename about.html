@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于本站与数据来源｜无畏契约档案</title>
+  <meta name="description" content="本站的制作起因、数据来源与统计口径、制作过程时间线与下一步计划。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">VP</span>
+        <span class="brand-text">
+          <strong>无畏契约 · 特工与枪械档案</strong>
+          <span>VALORANT FIELD NOTES</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+<li><a href="index.html">首页</a></li>
+<li><a href="about.html" aria-current="page">关于本站</a></li>
+<li><a href="projects.html">资料库</a></li>
+<li><a href="contact.html">联系方式</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">About This Site</span>
+          <h2>为什么做这个站</h2>
+          <p>起因很具体：和朋友排位时想比 Phantom 和 Vandal 打身体各要几枪，翻了三个视频才确认。</p>
+        </div>
+        <p>
+          那之后我把常用的东西集中到一起：特工按定位排，枪械按类别排，关键数值直接写在表里。
+          做这个站也是《Python 程序设计》的期末作业，所以数据整理的部分我用 Python 完成，
+          网页部分只用 HTML 和 CSS，不依赖任何框架，双击就能打开。
+        </p>
+        <p>
+          和官方客户端相比，它多不了什么功能，但有两个好处：一是一屏能看到全部 21 把枪的数值，
+          二是所有数据都标了版本和核对日期，过期了能一眼看出来。
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Sources</span>
+          <h2>数据来源与统计口径</h2>
+          <p>数值类的内容最容易出错，所以每一项都写清来源与读法。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>表 1　数据来源与核对说明</caption>
+            <thead>
+              <tr><th scope="col">内容</th><th scope="col">口径</th><th scope="col">来源</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>特工名单</td><td>可用特工 30 名，按国服译名</td><td>官方特工页与社区维基，版本 13.09</td></tr>
+              <tr><td>定位分类</td><td>决斗者 9、先锋 7、控场者 7、哨卫 7</td><td>同上，按游戏内定位标注</td></tr>
+              <tr><td>枪械伤害</td><td>取最近距离档位的头/身/腿伤害</td><td>武器数据表，2026 年 12 月核对</td></tr>
+              <tr><td>霰弹枪</td><td>表中为单颗弹丸伤害，不是整发合计</td><td>同上，已在备注列标注</td></tr>
+              <tr><td>价格</td><td>购买阶段的信用点价格，不含皮肤</td><td>同上</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <strong>读表提醒：</strong>枪械伤害会随距离衰减，表里只放近距离档；
+          霰弹枪命中多颗弹丸时伤害要乘弹丸数，所以单看一个数字会低估它们。
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Process</span>
+          <h2>这个站是怎么做出来的</h2>
+        </div>
+        <ol class="timeline">
+          <li><time datetime="2026-12-20">12 月 20 日</time><h3>确定只做两件事</h3><p>先砍掉地图点位和皮肤库，只保留特工和枪械。范围一小，四天就能收尾。</p></li>
+          <li><time datetime="2026-12-22">12 月 22 日</time><h3>把数据落成两个列表</h3><p>特工和枪械各写成一个 Python 列表，再用循环生成卡片和表格。51 条内容靠手写 HTML 一定会抄错。</p></li>
+          <li><time datetime="2026-12-24">12 月 24 日</time><h3>第一次窄屏返工</h3><p>手机上表格把页面撑出横向滚动条。改成表格外层容器单独滚动，页面本身不再左右晃。</p></li>
+          <li><time datetime="2026-12-27">12 月 27 日</time><h3>补图表、标来源</h3><p>加了两张统计图，并把版本号、核对日期写进页脚，避免以后数据过期还当成最新的。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Next</span>
+          <h2>下一步想补的东西</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card"><span class="tag">01</span><h3>技能明细</h3><p>现在每个特工只有一句话，后面想补上四个技能的名称、价格和冷却。</p></article>
+          <article class="card"><span class="tag">02</span><h3>击杀所需枪数</h3><p>按 100 点护甲换算每把枪打身体要几发，比原始伤害数值更好用。</p></article>
+          <article class="card"><span class="tag">03</span><h3>数据自动更新</h3><p>把核对日期做成可更新的字段，换版本时只改一处，不用逐页改。</p></article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>无畏契约 · 特工与枪械档案</strong>
+        <p>虞松阳｜昆明理工大学 工商管理｜工商 261｜202610905150</p>
+      </div>
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="about.html">关于本站</a></li>
+        <li><a href="projects.html">资料库</a></li>
+        <li><a href="contact.html">联系方式</a></li>
+      </ul>
+      <p class="copyright">个人学习作品，与 Riot Games 无关；游戏名称与数据版权归 Riot Games 所有。数据版本 13.09，核对日期 2026 年 12 月 27 日。</p>
+    </div>
+  </footer>
+</body>
+</html>
